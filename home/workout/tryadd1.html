@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Exercises to Day "Push"</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 500px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .description-text {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .slider-group {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .slider-group input[type="range"] {
+            margin: 0 10px;
+            width: 100%;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #28a745;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background-color: #218838;
+        }
+
+        /* Style for exercise suggestions */
+        .suggestions {
+         
+            border-radius: 4px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: -10px;
+            background-color: #fff;
+            z-index: 10;
+            position: absolute;
+            width: calc(100% - 40px);
+        }
+
+        .suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.suggestion-item img {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    border-radius: 4px;
+}
+
+.suggestion-item:hover {
+    background-color: #f0f0f0;
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add exercises to day "Push"</h1>
+        <form id="exerciseForm">
+            <label for="exercises">Exercises</label>
+            <input type="text" id="exercises" name="exercises" placeholder="Enter exercises" oninput="showSuggestions(this.value)">
+            <div class="suggestions" id="suggestionsBox"></div>
+            <p class="description-text">You can search for more than one exercise, they will be grouped together for a superset.</p>
+
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="searchEnglish" name="searchEnglish" checked> Also search for names in English</label>
+            </div>
+
+            <label for="comment">Comment</label>
+            <input type="text" id="comment" name="comment" placeholder="Additional notes">
+
+            <div class="slider-group">
+                <label for="sets">Number of sets: <span id="setCount">4</span></label>
+                <input type="range" id="sets" name="sets" min="1" max="10" value="4" oninput="updateSetCount(this.value)">
+            </div>
+
+            <p class="description-text">
+                Repetitions If you do the same repetitions for all sets, you can just enter one value: e.g. for 4 sets just enter one "10" for the repetitions, this automatically becomes "4 x 10".
+            </p>
+
+            <button type="button" class="save-button" onclick="saveExercise()">Save</button>
+        </form>
+    </div>
+
+    <script>
+        // Exercise Data
+        const exercisesData = {
+            biceps: [
+                { name: "Bicep Curl", image: "biceps.jpg", description: "An exercise to build bicep strength." },
+                { name: "Hammer Curl", image: "hammer.jpg", description: "Works the bicep and forearm." },
+                { name: "Preacher Curl", image: "preacher.jpg", description: "Targets the lower part of the bicep." }
+            ],
+            triceps: [
+                { name: "Tricep Pushdown", image: "pushdowns.jpg", description: "Strengthens the triceps." },
+                { name: "Overhead Tricep Extension", image: "overhead.jpg", description: "Targets the entire tricep." },
+                { name: "Dips", image: "dips.jpg", description: "Bodyweight exercise for triceps." }
+            ],
+            shoulders: [
+                { name: "Shoulder Press", image: "shoulderpress.jpg", description: "Strengthens shoulder muscles." },
+                { name: "Lateral Raise", image: "lateral.jpg", description: "Works the side deltoids." },
+                { name: "Front Raise", image: "front.jpg", description: "Targets the front deltoids." }
+            ],
+            // Add more categories as necessary
+        };
+
+        function updateSetCount(value) {
+            document.getElementById('setCount').innerText = value;
+        }
+
+        function saveExercise() {
+            const exercises = document.getElementById('exercises').value;
+            const searchEnglish = document.getElementById('searchEnglish').checked;
+            const comment = document.getElementById('comment').value;
+            const sets = document.getElementById('sets').value;
+
+            if (exercises === '') {
+                alert('Please enter exercises.');
+                return;
+            }
+
+            alert(
+                'Exercises saved:\n' +
+                'Exercises: ' + exercises + '\n' +
+                'Search in English: ' + (searchEnglish ? 'Yes' : 'No') + '\n' +
+                'Comment: ' + comment + '\n' +
+                'Number of sets: ' + sets
+            );
+        }
+
+        // Display suggestions based on input
+        function showSuggestions(query) {
+    const suggestionsBox = document.getElementById('suggestionsBox');
+    suggestionsBox.innerHTML = '';
+
+    if (query.length === 0) {
+        return;
+    }
+
+    const filteredExercises = [];
+    Object.keys(exercisesData).forEach(category => {
+        exercisesData[category].forEach(exercise => {
+            if (exercise.name.toLowerCase().includes(query.toLowerCase())) {
+                filteredExercises.push(exercise);
+            }
+        });
+    });
+
+    filteredExercises.forEach(exercise => {
+        const suggestionItem = document.createElement('div');
+        suggestionItem.classList.add('suggestion-item');
+        suggestionItem.onclick = () => selectExercise(exercise.name);
+
+        const img = document.createElement('img');
+        img.src = exercise.image;
+        img.alt = exercise.name;
+
+        const text = document.createElement('span');
+        text.textContent = exercise.name;
+
+        suggestionItem.appendChild(img);
+        suggestionItem.appendChild(text);
+        suggestionsBox.appendChild(suggestionItem);
+    });
+}
+
+
+        function selectExercise(name) {
+            document.getElementById('exercises').value = name;
+            document.getElementById('suggestionsBox').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

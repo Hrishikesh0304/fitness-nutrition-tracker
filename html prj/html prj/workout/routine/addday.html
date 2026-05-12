@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Workout Day</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f7f7f7;
+        }
+
+        .container {
+            width: 400px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .description-text {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group {
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .save-button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #28a745;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .save-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Add workout day</h1>
+        <form id="workoutForm">
+            <label for="description">Description*</label>
+            <input type="text" id="description" name="description" placeholder="e.g. Pull day, Arms and abs">
+            <p class="description-text">A description of what is done on this day (e.g. "Pull day") or what body parts are trained (e.g. "Arms and abs")</p>
+            
+            <div class="checkbox-group">
+                <label>Day*</label>
+                <label><input type="checkbox" name="day" value="Monday"> Monday</label>
+                <label><input type="checkbox" name="day" value="Tuesday"> Tuesday</label>
+                <label><input type="checkbox" name="day" value="Wednesday"> Wednesday</label>
+                <label><input type="checkbox" name="day" value="Thursday"> Thursday</label>
+                <label><input type="checkbox" name="day" value="Friday"> Friday</label>
+                <label><input type="checkbox" name="day" value="Saturday"> Saturday</label>
+                <label><input type="checkbox" name="day" value="Sunday"> Sunday</label>
+            </div>
+
+            <button type="button" class="save-button" onclick="saveWorkout()">Save</button>
+        </form>
+    </div>
+
+    <script>
+        function saveWorkout() {
+            const description = document.getElementById('description').value;
+            const days = Array.from(document.querySelectorAll('input[name="day"]:checked')).map(checkbox => checkbox.value);
+
+            if (description === '') {
+                alert('Please enter a description.');
+                return;
+            }
+
+            if (days.length === 0) {
+                alert('Please select at least one day.');
+                return;
+            }
+
+            alert('Workout saved:\nDescription: ' + description + '\nDays: ' + days.join(', '));
+        }
+    </script>
+</body>
+</html>

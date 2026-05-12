@@ -1,0 +1,304 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Calorie Calculator</title>
+<style>/* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        /* Header */
+        .header {
+            background-image: url('bgfood.jpg'); /* Add your image path here */
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 50px 0;
+            color: white;
+            font-size: 36px;
+        }
+        .header h1 {
+            color: white;
+            font-size: 48px;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+        }
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        /* Input and Button */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            background-color: #ff7043;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff5722;
+        }
+        /* Results and Table */
+        .results {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        #foodList {
+            margin-top: 20px;
+        }
+        #addedItemsTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        #addedItemsTable th, #addedItemsTable td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        #addedItemsTable th {
+            background-color: #ff7043;
+            color: white;
+        }
+        #addedItemsTable tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        #addedItemsTable tfoot {
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+        /* Autocomplete Suggestions */
+        .autocomplete-suggestions {
+            border: 1px solid #ccc;
+            border-top: none;
+            position: absolute;
+            z-index: 1000;
+            background: #fff;
+            width: 100%;
+            max-height: 150px;
+            overflow-y: auto;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .autocomplete-suggestion {
+            padding: 10px;
+            cursor: pointer;
+        }
+        .autocomplete-suggestion:hover {
+            background: #ff7043;
+            color: white;
+        }</style>
+<div class="header">
+  <h1>FOOD CALORIE CALCULATOR</h1>
+</div>
+<div class="container">
+  <h2>Search Calories in Food Items here:</h2>
+  <input type="text" id="foodInput" placeholder="Enter food name...">
+  <button onclick="searchFood()">Search for Food Items</button>
+  <div class="results" id="results"></div>
+  <div id="foodList">
+    <table id="addedItemsTable" border="1">
+      <thead>
+        <tr>
+          <th>Food Item</th>
+          <th>Calories (kcal)</th>
+          <th>Proteins (g)</th>
+          <th>Fats (g)</th>
+          <th>Carbohydrates (g)</th>
+        </tr>
+      </thead>
+      <tbody id="addedItems"></tbody>
+      <tfoot>
+        <tr>
+          <td>
+            <strong>Totals</strong>
+          </td>
+          <td id="totalCalories">0</td>
+          <td id="totalProteins">0</td>
+          <td id="totalFats">0</td>
+          <td id="totalCarbs">0</td>
+        </tr>
+      </tfoot>
+
+      <tfoot>
+        <tr>
+          <td colspan="5" style="text-align: center;">
+            <button onclick="saveTotalsToDB()">Save Totals to Database</button>
+          </td>
+        </tr>
+      </tfoot>
+     
+    </table>
+  </div>
+  
+  <h3>Introduction To Calories In Food</h3>
+  <p>A food calorie calculator helps in keeping track of all the calories you have consumed in a day and assists in analyzing whether you have to reduce or increase the intake of calories depending on your health goals...</p>
+  <h3>Introduction To Calories In Food</h3>
+  <p>Calories are a unit of energy that measures the amount of energy in food. When we eat and drink, we consume calories, which our bodies use to fuel our daily activities and support growth and development. Calories in food can come from three main macronutrients: carbohydrates, proteins, and fats. Carbohydrates and proteins both provide 4 calories per gram, while fats provide 9 calories per gram. It's important to have a balance of all three macronutrients in your diet to support overall health and wellness. This is where an Indian food calorie calculator plays a crucial role in assessing how many calories are present in a particular food. By understanding the calorie content of a given food, one can make healthy and impactful changes to their dietary habits. Through advanced calorie calculators, one can also assess the macronutrients present in the food such as carbs, protein, fats, fibres and more. This can overall help in enhancing the quality of the calories one is consuming.
+        What is a Food Calorie Calculator?
+        An Indian food calorie calculator is a tool that helps in calculating the number of calories present in a food, 
+        helping individuals monitor and manage their dietary intake. The calculator by letting the user put forth inform
+        ation about food items, quantity and preparation method helps in analysing the content of calories present in a given 
+        food. For example, if a user enters "poha" and specifies they ate "one bowl of poha [100g Serving Size]," the calculator
+         will search its database for the nutritional information corresponding to a 100g serving of poha and provide the total c
+         alorie content. Advanced calculators may also allow users to input entire recipes or meals, calculate the total calories
+          for the entire dish, and then break it down per serving size. Indian Food calorie calculator substantially helps in wei
+          ght management, generating awareness about nutrient intake, customised diet planning, and monitoring portions. Figure o
+          ut your daily calorie intake with the Daily calorie intake calculator.</p>
+</div>
+<div>  
+    <button onclick="window.location.href = 'file:///C:/Users/Students/Desktop/diet/diet/waterintake.html';">HOME</button>
+</div>
+
+<div id="totalsDisplay" style="display: none; margin-top: 20px;">
+    <h3>Totals Summary:</h3>
+    <p><strong>Calories:</strong> <span id="displayTotalCalories">0</span> kcal</p>
+    <p><strong>Proteins:</strong> <span id="displayTotalProteins">0</span> g</p>
+    <p><strong>Fats:</strong> <span id="displayTotalFats">0</span> g</p>
+    <p><strong>Carbohydrates:</strong> <span id="displayTotalCarbs">0</span> g</p>
+  </div>
+
+<script>const foodDatabase = [
+            {name: 'Apple', calories: 52, proteins: 0.3, fats: 0.2, carbs: 14.0},
+            {name: 'Banana', calories: 89, proteins: 1.1, fats: 0.3, carbs: 23.0},
+            {name: 'Chicken Breast', calories: 165, proteins: 31.0, fats: 3.6, carbs: 0.0},
+    
+             ];
+             // Initialize totals
+             let totalCalories = 0;
+        let totalProteins = 0;
+        let totalFats = 0;
+        let totalCarbs = 0;
+        function searchFood() {
+            const foodInput = document.getElementById('foodInput').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            const addedItemsList = document.getElementById('addedItems');
+            resultsDiv.innerHTML = '';
+            const foodItem = foodDatabase.find(food => food.name.toLowerCase() === foodInput);
+            if (foodItem) {
+                resultsDiv.innerHTML = `
+                    <h3>Nutrition Facts for ${foodItem.name}:</h3>
+                    <p>Calories: ${foodItem.calories} kcal</p>
+                    <p>Proteins: ${foodItem.proteins} g</p>
+                    <p>Fats: ${foodItem.fats} g</p>
+                    <p>Carbohydrates: ${foodItem.carbs} g</p>
+                `;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${foodItem.name}</td>
+                    <td>${foodItem.calories}</td>
+                    <td>${foodItem.proteins}</td>
+                    <td>${foodItem.fats}</td>
+                    <td>${foodItem.carbs}</td>
+                `;
+                addedItemsList.appendChild(row);
+                totalCalories += foodItem.calories;
+                totalProteins += foodItem.proteins;
+                totalFats += foodItem.fats;
+                totalCarbs += foodItem.carbs;
+                document.getElementById('totalCalories').textContent = totalCalories;
+                document.getElementById('totalProteins').textContent = totalProteins;
+                document.getElementById('totalFats').textContent = totalFats;
+                document.getElementById('totalCarbs').textContent = totalCarbs;
+            } else {
+                resultsDiv.innerHTML = `<p>No information found for "${foodInput}". Please try another food item.</p>`;
+            }
+        }
+        const foodInput = document.getElementById('foodInput');
+        foodInput.addEventListener('input', () => {
+            const input = foodInput.value.toLowerCase();
+            const suggestions = foodDatabase.filter(food => food.name.toLowerCase().includes(input));
+            displaySuggestions(suggestions);
+        });
+        function displaySuggestions(suggestions) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            if (suggestions.length === 0) return;
+            const suggestionBox = document.createElement('div');
+            suggestionBox.classList.add('autocomplete-suggestions');
+            suggestions.forEach(suggestion => {
+                const suggestionItem = document.createElement('div');
+                suggestionItem.classList.add('autocomplete-suggestion');
+                suggestionItem.textContent = suggestion.name;
+                suggestionItem.onclick = () => {
+                    foodInput.value = suggestion.name;
+                    searchFood();
+                    suggestionBox.remove();
+                };
+                suggestionBox.appendChild(suggestionItem);
+            });
+            resultsDiv.appendChild(suggestionBox);
+
+            function saveTotalsToDB() {
+                const totalCalories = document.getElementById('totalCalories').textContent;
+                const totalProteins = document.getElementById('totalProteins').textContent;
+                const totalFats = document.getElementById('totalFats').textContent;
+                const totalCarbs = document.getElementById('totalCarbs').textContent;
+            
+                // Data to be sent to the backend
+                const data = {
+                    calories: totalCalories,
+                    proteins: totalProteins,
+                    fats: totalFats,
+                    carbs: totalCarbs
+                };
+            
+                // Use Fetch API or Axios to send data to the backend
+                fetch('https://yourapiurl.com/saveTotals', {  // Replace with your actual endpoint
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                })
+                .then(response => response.json())
+                .then(result => {
+                    alert("Totals successfully saved to the database!");
+                    console.log(result);
+                })
+                .catch(error => {
+                    console.error("Error saving totals:", error);
+                    alert("There was an error saving the totals. Please try again.");
+                });
+            }
+        }
+        function displayTotals() {
+            const totalCalories = document.getElementById('totalCalories').textContent;
+            const totalProteins = document.getElementById('totalProteins').textContent;
+            const totalFats = document.getElementById('totalFats').textContent;
+            const totalCarbs = document.getElementById('totalCarbs').textContent;
+        
+            // Update the display section with the totals
+            document.getElementById('displayTotalCalories').textContent = totalCalories;
+            document.getElementById('displayTotalProteins').textContent = totalProteins;
+            document.getElementById('displayTotalFats').textContent = totalFats;
+            document.getElementById('displayTotalCarbs').textContent = totalCarbs;
+        
+            // Show the totals display section
+            document.getElementById('totalsDisplay').style.display = 'block';
+        }
+
+
+    </script>

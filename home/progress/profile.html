@@ -1,0 +1,273 @@
+<!-- profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Profile - Your Name</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    </head>
+<style>
+/* General Styling */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f7f7f7;
+    color: #333;
+}
+
+/* Profile Banner */
+.profile-banner {
+    background: linear-gradient(120deg, #0F172A, #1E3A8A); /* Even darker blue gradient */
+    color: white;
+    text-align: center;
+    padding: 80px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.profile-banner h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.3em;
+    font-weight: 700;
+}
+
+.profile-banner h2 {
+    font-size: 1.8em;
+    font-weight: 400;
+    margin-bottom: 0.5em;
+}
+
+.tagline {
+    font-size: 1.3em;
+    opacity: 0.85;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* Profile Info Section */
+.profile-info {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 40px;
+    margin: 40px auto;
+    width: 90%;
+    max-width: 1100px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    text-align: left;
+    position: relative;
+}
+
+.profile-info h2 {
+    color: #0F172A; /* Very dark blue for header */
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 2em;
+    font-weight: 600;
+}
+
+.profile-info p {
+    margin: 15px 0;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.profile-info p strong {
+    color: #0F172A; /* Darker blue for labels */
+    width: 200px;
+    font-weight: 500;
+}
+
+.profile-info p i {
+    font-size: 1.4em;
+    margin-right: 15px;
+    color: #0F172A; /* Dark blue for icons */
+}
+
+/* Card Layout for Sections */
+.profile-card {
+    background: #e0f2fe; /* Soft light blue */
+    border-radius: 8px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.goal-item {
+    background: #cbd5e1; /* Light grayish blue */
+    color: #333;
+    border-left: 5px solid #0F172A; /* Dark blue border for goal items */
+    padding: 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    
+}
+
+.goal-item:hover {
+    background: #a0aec0; /* Slightly darker on hover */
+}
+
+.goal-item i {
+    margin-right: 18px;
+    font-size: 1.6em;
+}
+
+/* Progress Bar */
+.bmi-progress {
+    height: 24px;
+    background: #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.bmi-progress-bar {
+    height: 100%;
+    background: #0F172A; /* Dark blue progress bar */
+    text-align: center;
+    color: white;
+    line-height: 24px;
+    font-weight: 600;
+    transition: width 0.5s ease;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #1d3557; /* Dark blue footer */
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    font-size: 1.2em;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .profile-info {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .profile-banner {
+        padding: 60px 0;
+    }
+
+    .profile-info h2 {
+        font-size: 2em;
+    }
+
+    .profile-info p {
+        font-size: 1em;
+    }
+}
+</style>
+<body>
+    <!-- Profile Banner Section -->
+    <section class="profile-banner">
+        <div class="container">
+            <h1 id="displayName"></h1>
+            
+            <h2>PROFILE <span id="displayoal"></span></h2>
+            <p class="tagline">-Dedicated to achieving fitness goals one step at a time.</p>
+        </div>
+    </section>
+
+    <!-- Profile Info Section -->
+    <section id="profileInfo" class="profile-info">
+        <div class="container">
+            <h2>Your Profile Details</h2>
+                <!-- Form to enter username -->
+    <form id="userForm" onsubmit="fetchUserData(); return false;">
+        <label for="username">Enter Username:</label>
+        <input type="text" id="username" name="username" required>
+        <button type="submit">Show Profile</button>
+    </form>
+            <div class="profile-card">
+               
+                <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+                <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+                <p><strong>Gender:</strong> <span id="displayGender"></span></p>
+                <p><strong>Date of Birth:</strong> <span id="displayDob"></span></p>
+                <p><strong>Height:</strong> <span id="displayHeight"></span> cm</p>
+                <p><strong>Weight:</strong> <span id="displayWeight"></span> kg</p>
+                <p><strong>Goal Weight:</strong> <span id="displayGoalWeight"></span> kg</p>
+                <p><strong>Daily Caloric Intake:</strong> <span id="displayDailyCalories"></span> kcal</p>
+                <p><strong>BMI:</strong> <span id="displayBmi"></span></p>
+                <p><strong>Activity Level:</strong> <span id="displayActivity"></span></p>
+                <p><strong>Fitness Goal:</strong> <span id="displayGoal"></span></p>
+            </div>
+
+  
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Health & Fitness Tracker | Designed with passion for fitness</p>
+    </footer>
+
+    <script>
+         // Function to fetch and display user data
+         function fetchUserData() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                alert("Please enter a username.");
+                return;
+            }
+
+            // URL to the PHP script for fetching data
+            const url = `http://localhost:8012/home/progress/profile.php?username=${username}`;
+
+            // Fetch data from the server
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        displayUserData(data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching user data:', error);
+                });
+        }
+
+        // Function to display fetched user data in HTML
+        function displayUserData(data) {
+            document.getElementById('profileInfo').style.display = 'block';
+            document.getElementById('displayUsername').textContent = data.username;
+            document.getElementById('displayEmail').textContent = data.email;
+            document.getElementById('displayGender').textContent = data.gender;
+            document.getElementById('displayDob').textContent = data.dob;
+            document.getElementById('displayHeight').textContent = data.height;
+            document.getElementById('displayWeight').textContent = data.weight;
+            document.getElementById('displayGoalWeight').textContent = data.goal_weight;
+            document.getElementById('displayDailyCalories').textContent = data.daily_calories;
+            document.getElementById('displayBmi').textContent = data.bmi;
+            document.getElementById('displayActivity').textContent = data.activity;
+            document.getElementById('displayGoal').textContent = data.goal;
+        }
+       
+        
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Progress | Health & Fitness Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .progress-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .overview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .progress-card {
+            background-color: #f1faee;
+            color: #1d3557;
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .progress-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .progress-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #username {
+            width: 50%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            color: #333;
+            transition: border-color 0.3s ease;
+        }
+
+        #username:focus {
+            border-color: #457b9d;
+            outline: none;
+            background-color: #fff;
+        }
+
+        #username::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .chart-container {
+            background-color: #f1faee;
+            color: #1d3557;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            margin: 2rem auto;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="progress-header">
+            <h1>Your Progress Dashboard</h1>
+            <p>Stay motivated by tracking your achievements and progress over time!</p>
+            <form id="userForm" onsubmit="fetchUserData(); return false;">
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+                <button type="submit">Show Progress</button>
+            </form>
+        </div>
+
+        <div id="userInfo"></div>
+
+        <!-- Overview Section -->
+        <section class="overview" id="overviewSection">
+            <div class="progress-card">
+                <h3>Workouts Completed</h3>
+                <p>You've completed <strong id="workoutsCompleted">--</strong> exercises today!</p>
+            </div>
+            <div class="progress-card">
+                <h3>Calories Intake</h3>
+                <p>Total Calories: <strong id="caloriesIntake">-- kcal</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Protein Intake</h3>
+                <p><strong id="proteinIntake">-- gm</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Goal Weight</h3>
+                <p>Your goal weight: <strong id="goalWeight">-- kg</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Maintenance Calories & BMI</h3>
+                <p>Cal Intake: <strong id="maintenanceCalories">-- kcal</strong>, BMI: <strong id="bmi">--</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Calories Burned</h3>
+                <p>Total Calories Burned: <strong id="caloriesBurned">-- kcal</strong></p>
+            </div>
+        </section>
+
+        <div id="exercises"></div>
+
+        <div class="chart-container">
+            <h4>Workout Progress (Week)</h4>
+            <canvas id="workoutChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Health & Fitness Tracker | Designed with passion for fitness</p>
+    </footer>
+
+    <script>
+        // Fetch user data
+        function fetchUserData() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                alert("Please enter a username.");
+                return;
+            }
+
+            const url = `http://localhost:8012/home/progress/fetch_user_data.php?username=${username}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        displayUserData(data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching user data:', error);
+                });
+        }
+
+        // Display the user data
+        function displayUserData(data) {
+            // Display User Info
+            document.getElementById('userInfo').innerHTML = `
+                <h3>User Information</h3>
+                <p><strong>Username:</strong> ${data.username}</p>
+                <p><strong>Goal:</strong> ${data.goal}</p>
+                <p><strong>Activity:</strong> ${data.activity}</p>
+                
+              
+          
+                <p><strong>Weight:</strong> ${data.weight} kg</p>
+                <p><strong>Goal Weight:</strong> ${data.goal_weight} kg</p>
+                <p><strong>Daily Calories:</strong> ${data.daily_calories} kcal</p>
+       
+            `;
+
+            // Update the progress cards
+            document.getElementById('workoutsCompleted').innerText = data.exercises.length;
+            document.getElementById('caloriesIntake').innerText = data.calories;
+            document.getElementById('proteinIntake').innerText = data.proteins;
+            document.getElementById('goalWeight').innerText = data.goal_weight;
+            document.getElementById('maintenanceCalories').innerText = data.daily_calories;
+            document.getElementById('bmi').innerText = data.bmi;
+            document.getElementById('caloriesBurned').innerText = data.calories; // Adjust accordingly
+
+            // Display Exercises
+            let exercisesHTML = `<h3>Exercises</h3>`;
+            data.exercises.forEach(exercise => {
+                exercisesHTML += `
+                    <p><strong>Exercise Name:</strong> ${exercise.exercise_name}</p>
+                    <p><strong>Sets:</strong> ${exercise.sets}</p>
+                    <p><strong>Reps:</strong> ${exercise.reps}</p><br>
+                `;
+            });
+            document.getElementById('exercises').innerHTML = exercisesHTML;
+
+            // Render Workout Chart
+            renderWorkoutChart();
+        }
+
+        // Render workout chart
+        function renderWorkoutChart() {
+            const ctx = document.getElementById('workoutChart').getContext('2d');
+            const workoutChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Workouts Completed',
+                        data: [8, 12, 10, 15], // Sample data, adjust as needed
+                        borderColor: '#457b9d',
+                        backgroundColor: 'rgba(69, 123, 157, 0.2)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Blog | Health & Fitness Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4; /* Page background color */
+            height: 100vh; /* Full screen height */
+            display: flex;
+            flex-direction: column;
+        }
+        .blog {
+            background-color: #ffffff; /* White background for blog section */
+            padding: 40px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 800px;
+            flex: 1; /* Allow blog section to take remaining space */
+            transition: box-shadow 0.3s ease; /* Smooth shadow transition */
+        }
+        .blog:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+        }
+        h2 {
+            color: #1d3557; /* Title color */
+            font-size: 2.5rem; /* Size for blog heading */
+            font-weight: 700; /* Bold */
+            text-align: center; /* Center align heading */
+            margin-bottom: 20px; /* Spacing below heading */
+        }
+        h3 {
+            color: #1d3557; /* Title color for blog post headings */
+            font-size: 1.8rem; /* Size for subheadings */
+            font-weight: 600; /* Semi-bold */
+            margin-top: 20px; /* Spacing above subheadings */
+        }
+        p {
+            font-size: 1rem;
+            line-height: 1.6; /* Increased line height for readability */
+            color: #333; /* Dark text color */
+            margin-bottom: 20px; /* Spacing below paragraphs */
+        }
+        .blog-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 20px; /* Space between blog posts */
+        }
+        .blog-post {
+            background-color: #f9f9f9; /* Light gray background for blog post cards */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s; /* Smooth hover effects */
+        }
+        .blog-post:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Enhanced shadow on hover */
+        }
+        .blog-post img {
+            width: 100%;
+            border-radius: 8px; /* Rounded corners for images */
+            max-height: 200px; /* Limit height for consistency */
+            object-fit: cover; /* Maintain aspect ratio */
+            margin-bottom: 15px; /* Space below images */
+        }
+        .date {
+            color: #888; /* Color for date text */
+            font-size: 0.9rem; /* Smaller size for date */
+            margin-bottom: 10px; /* Spacing below date */
+        }
+        footer {
+            background-color: #1d3557; /* Footer background */
+            color: #e0e1dd; /* Default color for footer text */
+            padding: 30px 20px; /* Increased padding for footer */
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            position: relative;
+        }
+        footer p {
+            margin: 5px 0;
+            color: #ffffff; /* Change color to white */
+        }
+    </style>
+</head>
+<body>
+  
+    <!-- Blog Content -->
+    <section class="blog">
+        <div class="container">
+            <h2>Our Blog</h2>
+            <p>Stay informed, inspired, and motivated with our latest articles on health, fitness, and wellness. Our blog covers a variety of topics to help you on your journey to a healthier life.</p>
+
+            <div class="blog-posts">
+                <div class="blog-post">
+                    <img src="blog1.jpg" alt="Fitness for Beginners">
+                    <h3>Fitness for Beginners: Where to Start</h3>
+                    <p class="date">Published on: October 15, 2024</p>
+                    <p>Starting a fitness journey can be overwhelming. This guide will walk you through the basics, from setting realistic goals to establishing a sustainable routine.</p>
+                    <a href="#">Read more</a>
+                </div>
+
+                <div class="blog-post">
+                    <img src="blog2.jpeg" alt="Nutrition Essentials">
+                    <h3>Nutrition Essentials for Peak Performance</h3>
+                    <p class="date">Published on: October 20, 2024</p>
+                    <p>Good nutrition is the foundation of effective fitness. Discover essential nutrients, meal planning tips, and more to help you fuel your workouts.</p>
+                    <a href="#">Read more</a>
+                </div>
+
+                <div class="blog-post">
+                    <img src="blog3.jpg" alt="Understanding Body Signals">
+                    <h3>Understanding Your Body's Signals</h3>
+                    <p class="date">Published on: September 25, 2024</p>
+                    <p>Learn to recognize your body’s signals during workouts to maximize gains and avoid injury. This article covers the fundamentals of mindful training.</p>
+                    <a href="#">Read more</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Health & Fitness Tracker. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

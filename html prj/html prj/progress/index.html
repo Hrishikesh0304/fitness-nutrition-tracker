@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        h2 {
+            color: #333;
+        }
+        .profile-section {
+            margin-bottom: 20px;
+        }
+        .profile-section p {
+            margin: 5px 0;
+        }
+        input[type="text"] {
+            padding: 8px;
+            margin: 10px 0;
+            width: 200px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Profile</h2>
+
+        <!-- Input for username -->
+        <label for="username">Enter Username:</label>
+        <input type="text" id="username" placeholder="Enter your username" />
+        <button onclick="fetchUserData()">Fetch Data</button>
+
+        <!-- Sections for displaying user information -->
+        <div id="userInfo"></div>
+        <div id="userProfile"></div>
+        <div id="userDetails"></div>
+        <div id="calorieTotals"></div>
+        <div id="exercises"></div>
+    </div>
+
+    <script>
+        // Function to fetch user data based on entered username
+        function fetchUserData() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                alert("Please enter a username.");
+                return;
+            }
+            const url = `fetch_user_data.php?username=${username}`;
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        displayUserData(data);
+                    }
+                })
+                .catch(error => console.error('Error fetching user data:', error));
+        }
+
+        // Function to display user data on the page
+        function displayUserData(data) {
+            document.getElementById('userInfo').innerHTML = `
+                <h3>User Information</h3>
+                <p><strong>Username:</strong> ${data.username}</p>
+                <p><strong>Email:</strong> ${data.email}</p>
+            `;
+
+            document.getElementById('userProfile').innerHTML = `
+                <h3>User Profile</h3>
+                <p><strong>Bio:</strong> ${data.bio}</p>
+                <p><strong>Profile Picture:</strong> ${data.profile_picture}</p>
+            `;
+
+            document.getElementById('userDetails').innerHTML = `
+                <h3>User Details</h3>
+                <p><strong>Goal:</strong> ${data.goal}</p>
+                <p><strong>Activity:</strong> ${data.activity}</p>
+                <p><strong>Gender:</strong> ${data.gender}</p>
+                <p><strong>DOB:</strong> ${data.dob}</p>
+                <p><strong>Height:</strong> ${data.height}</p>
+                <p><strong>Weight:</strong> ${data.weight}</p>
+                <p><strong>Goal Weight:</strong> ${data.goal_weight}</p>
+                <p><strong>Daily Calories:</strong> ${data.daily_calories}</p>
+                <p><strong>BMI:</strong> ${data.bmi}</p>
+            `;
+
+            document.getElementById('calorieTotals').innerHTML = `
+                <h3>Calorie Totals</h3>
+                <p><strong>Calories:</strong> ${data.calories}</p>
+                <p><strong>Proteins:</strong> ${data.proteins}</p>
+                <p><strong>Fats:</strong> ${data.fats}</p>
+                <p><strong>Carbs:</strong> ${data.carbs}</p>
+            `;
+
+            let exercisesHTML = `<h3>Exercises</h3>`;
+            data.exercises.forEach(exercise => {
+                exercisesHTML += `
+                    <p><strong>Exercise Number:</strong> ${exercise.exercise_number}</p>
+                    <p><strong>Exercise Name:</strong> ${exercise.exercise_name}</p>
+                    <p><strong>Sets:</strong> ${exercise.sets}</p>
+                    <p><strong>Reps:</strong> ${exercise.reps}</p><br>
+                `;
+            });
+            document.getElementById('exercises').innerHTML = exercisesHTML;
+        }
+    </script>
+
+</body>
+</html>

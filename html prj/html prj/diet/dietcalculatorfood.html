@@ -1,0 +1,583 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Calorie Calculator</title>
+<style>/* General Styles */
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* General Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    background-image: url('bgfood.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 50px 0;
+    color: white;
+    font-size: 36px;
+}
+
+.header h1 {
+    color: white;
+    font-size: 48px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    display: inline-block;
+    border-radius: 10px;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Input and Button */
+input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    box-sizing: border-box; /* Ensures padding doesn't affect width */
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #ff5722;
+}
+
+/* Results */
+.results {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* Table Styles */
+#addedItemsTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    background-color: #f2f2f2;
+}
+
+#addedItemsTable th, #addedItemsTable td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+#addedItemsTable th {
+    background-color: #ff7043;
+    color: white;
+}
+
+#addedItemsTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Totals and Footer Styles */
+#addedItemsTable tfoot {
+    font-weight: bold;
+    background-color: #f2f2f2;
+}
+
+/* Manual Row Inputs */
+#addedItemsTable input[type="text"],
+#addedItemsTable input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+/* Button in the Manual Row */
+#addedItemsTable button {
+    padding: 8px 16px;
+    font-size: 16px;
+    background-color: #ff7043;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#addedItemsTable button:hover {
+    background-color: #ff5722;
+}
+
+/* Autocomplete Suggestions */
+.autocomplete-suggestions {
+    border: 1px solid #ccc;
+    border-top: none;
+    position: absolute;
+    z-index: 1000;
+    background: #fff;
+    width: 100%; /* Match the width of the input field */
+    max-height: 150px;
+    overflow-y: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.autocomplete-suggestion {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.autocomplete-suggestion:hover {
+    background: #ff7043;
+    color: white;
+}
+
+/* Footer Save Button */
+#addedItemsTable tfoot button {
+    width: auto;
+    margin: 0 auto;
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#addedItemsTable tfoot button:hover {
+    background-color: #45a049;
+}
+
+
+        </style>
+<div class="header">
+  <h1>FOOD CALORIE CALCULATOR</h1>
+</div>
+<div class="container">
+  <h2>Search Calories in Food Items here:</h2>
+  <input type="text" id="foodInput" placeholder="Enter food name...">
+  <button onclick="searchFood()">Search for Food Items</button>
+  <div class="results" id="results"></div>
+  <div id="foodList">
+    <table id="addedItemsTable" border="1">
+        <thead>
+            <tr>
+                <th>Food Item</th>
+                <th>Calories (kcal)</th>
+                <th>Proteins (g)</th>
+                <th>Fats (g)</th>
+                <th>Carbohydrates (g)</th>
+            </tr>
+        </thead>
+        <tbody id="addedItems"></tbody>
+        <tfoot>
+            <!-- Manual Entry Row -->
+            <tr>
+                <td><input type="text" id="manualFoodName" placeholder="Enter food name"></td>
+                <td><input type="number" id="manualCalories" placeholder="Enter calories"></td>
+                <td><input type="number" id="manualProteins" placeholder="Enter proteins"></td>
+                <td><input type="number" id="manualFats" placeholder="Enter fats"></td>
+                <td><input type="number" id="manualCarbs" placeholder="Enter carbs"></td>
+                <td><button onclick="addManualRow()">Add Row</button></td>
+            </tr>
+            
+            <!-- Totals Row -->
+            <tr>
+                <td><strong>Totals</strong></td>
+                <td id="totalCalories">0</td>
+                <td id="totalProteins">0</td>
+                <td id="totalFats">0</td>
+                <td id="totalCarbs">0</td>
+                <td></td> <!-- Empty cell for alignment -->
+            </tr>
+    
+            <!-- Username Input Row -->
+            <tr>
+                <td colspan="5" style="text-align: center;">
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </td>
+            </tr>
+    
+            <!-- Save Button Row -->
+            <tr>
+                <td colspan="5" style="text-align: center;">
+                    <button onclick="saveTotalsToDB()">Save Totals to Database</button>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+    
+      
+  </div>
+  <h3>Introduction To Calories In Food</h3>
+  <p>A food calorie calculator helps in keeping track of all the calories you have consumed in a day and assists in analyzing whether you have to reduce or increase the intake of calories depending on your health goals...</p>
+  <h3>Introduction To Calories In Food</h3>
+  <p>Calories are a unit of energy that measures the amount of energy in food. When we eat and drink, we consume calories, which our bodies use to fuel our daily activities and support growth and development. Calories in food can come from three main macronutrients: carbohydrates, proteins, and fats. Carbohydrates and proteins both provide 4 calories per gram, while fats provide 9 calories per gram. It's important to have a balance of all three macronutrients in your diet to support overall health and wellness. This is where an Indian food calorie calculator plays a crucial role in assessing how many calories are present in a particular food. By understanding the calorie content of a given food, one can make healthy and impactful changes to their dietary habits. Through advanced calorie calculators, one can also assess the macronutrients present in the food such as carbs, protein, fats, fibres and more. This can overall help in enhancing the quality of the calories one is consuming.
+        What is a Food Calorie Calculator?
+        An Indian food calorie calculator is a tool that helps in calculating the number of calories present in a food, 
+        helping individuals monitor and manage their dietary intake. The calculator by letting the user put forth inform
+        ation about food items, quantity and preparation method helps in analysing the content of calories present in a given 
+        food. For example, if a user enters "poha" and specifies they ate "one bowl of poha [100g Serving Size]," the calculator
+         will search its database for the nutritional information corresponding to a 100g serving of poha and provide the total c
+         alorie content. Advanced calculators may also allow users to input entire recipes or meals, calculate the total calories
+          for the entire dish, and then break it down per serving size. Indian Food calorie calculator substantially helps in wei
+          ght management, generating awareness about nutrient intake, customised diet planning, and monitoring portions. Figure o
+          ut your daily calorie intake with the Daily calorie intake calculator.</p>
+</div>
+<script>const foodDatabase = [
+            {name: 'Apple', calories: 52, proteins: 0.3, fats: 0.2, carbs: 14.0},
+            {name: 'Banana', calories: 89, proteins: 1.1, fats: 0.3, carbs: 23.0},
+            {name: 'Chicken Breast', calories: 165, proteins: 31.0, fats: 3.6, carbs: 0.0},
+            {name: 'Dosa', calories: 133, proteins: 2.0, fats: 5.0, carbs: 18.0},
+            {name: 'Biryani', calories: 292, proteins: 7.0, fats: 10.0, carbs: 42.0},
+            {name: 'Paneer', calories: 265, proteins: 18.0, fats: 20.8, carbs: 6.0},
+            {name: 'Chole', calories: 182, proteins: 9.0, fats: 5.0, carbs: 30.0},
+            {name: 'Rajma', calories: 215, proteins: 8.7, fats: 2.4, carbs: 38.0},
+            {name: 'Dal Tadka', calories: 198, proteins: 9.2, fats: 7.4, carbs: 24.0},
+            { name: 'Broccoli', calories: 55, proteins: 3.7, fats: 0.6, carbs: 11.2 },
+    { name: 'Carrot', calories: 41, proteins: 0.9, fats: 0.2, carbs: 9.6 },
+    { name: 'Egg', calories: 155, proteins: 13.0, fats: 11.0, carbs: 1.1 },
+    { name: 'Rice', calories: 130, proteins: 2.7, fats: 0.3, carbs: 28.0 },
+    { name: 'Potato', calories: 77, proteins: 2.0, fats: 0.1, carbs: 17.6 },
+    { name: 'Tomato', calories: 18, proteins: 0.9, fats: 0.2, carbs: 3.9 },
+    { name: 'Spinach', calories: 23, proteins: 2.9, fats: 0.4, carbs: 3.6 },
+    { name: 'Fish', calories: 206, proteins: 22.0, fats: 12.0, carbs: 0.0 },
+    { name: 'Bread', calories: 79, proteins: 2.7, fats: 1.0, carbs: 14.0 },
+    { name: 'Almonds', calories: 576, proteins: 21.2, fats: 49.9, carbs: 21.6 },
+    { name: 'Oats', calories: 389, proteins: 16.9, fats: 6.9, carbs: 66.3 },
+    { name: 'Cheese', calories: 402, proteins: 25.0, fats: 33.0, carbs: 1.3 },
+    { name: 'Peanut Butter', calories: 588, proteins: 25.0, fats: 50.0, carbs: 20.0 },
+    { name: 'Yogurt', calories: 59, proteins: 10.0, fats: 0.4, carbs: 3.6 },
+    { name: 'Cucumber', calories: 16, proteins: 0.7, fats: 0.1, carbs: 3.6 },
+    { name: 'Bell Pepper', calories: 31, proteins: 1.0, fats: 0.3, carbs: 6.0 },
+    { name: 'Zucchini', calories: 17, proteins: 1.2, fats: 0.3, carbs: 3.1 },
+    { name: 'Pumpkin', calories: 26, proteins: 1.0, fats: 0.1, carbs: 7.0 },
+    { name: 'Blueberries', calories: 57, proteins: 0.7, fats: 0.3, carbs: 14.5 },
+    { name: 'Pineapple', calories: 50, proteins: 0.5, fats: 0.1, carbs: 13.1 },
+    { name: 'Grapes', calories: 69, proteins: 0.7, fats: 0.2, carbs: 18.1 },
+    { name: 'Peas', calories: 81, proteins: 5.4, fats: 0.4, carbs: 14.5 },
+    { name: 'Cauliflower', calories: 25, proteins: 1.9, fats: 0.3, carbs: 4.9 },
+    { name: 'Walnuts', calories: 654, proteins: 15.2, fats: 65.2, carbs: 13.7 },
+    { name: 'Coconut', calories: 354, proteins: 3.3, fats: 33.5, carbs: 15.2 },
+    { name: 'Sesame Seeds', calories: 573, proteins: 17.0, fats: 49.7, carbs: 25.7 },
+    { name: 'Quinoa', calories: 120, proteins: 4.1, fats: 1.9, carbs: 21.3 },
+    { name: 'Chia Seeds', calories: 486, proteins: 16.5, fats: 30.7, carbs: 42.1 },
+    { name: 'Sweet Potato', calories: 86, proteins: 1.6, fats: 0.1, carbs: 20.1 },
+    { name: 'Mango', calories: 60, proteins: 0.8, fats: 0.4, carbs: 15.0 },
+    { name: 'Papaya', calories: 43, proteins: 0.5, fats: 0.1, carbs: 10.8 },
+    { name: 'Apricot', calories: 48, proteins: 1.4, fats: 0.1, carbs: 12.0 },
+    { name: 'Pomegranate', calories: 83, proteins: 1.7, fats: 1.2, carbs: 18.7 },
+    { name: 'Kiwi', calories: 61, proteins: 1.1, fats: 0.5, carbs: 14.7 },
+    { name: 'Pear', calories: 57, proteins: 0.4, fats: 0.1, carbs: 15.2 },
+    { name: 'Raspberry', calories: 52, proteins: 1.2, fats: 0.7, carbs: 11.9 },
+    { name: 'Strawberry', calories: 32, proteins: 0.7, fats: 0.3, carbs: 7.7 },
+    { name: 'Peach', calories: 39, proteins: 0.9, fats: 0.3, carbs: 9.5 },
+    { name: 'Plum', calories: 46, proteins: 0.7, fats: 0.3, carbs: 11.4 },
+    { name: 'Cabbage', calories: 25, proteins: 1.3, fats: 0.1, carbs: 5.8 },
+    { name: 'Lentils', calories: 116, proteins: 9.0, fats: 0.4, carbs: 20.1 },
+    { name: 'Kidney Beans', calories: 127, proteins: 8.7, fats: 0.5, carbs: 22.8 },
+    { name: 'Couscous', calories: 112, proteins: 3.8, fats: 0.2, carbs: 23.2 },
+    { name: 'Farro', calories: 120, proteins: 4.0, fats: 0.5, carbs: 26.0 },
+    { name: 'Mushrooms', calories: 22, proteins: 3.1, fats: 0.3, carbs: 3.3 },
+    { name: 'Tofu', calories: 76, proteins: 8.0, fats: 4.8, carbs: 1.9 },
+    { name: 'Tempeh', calories: 193, proteins: 20.0, fats: 11.0, carbs: 9.0 },
+    { name: 'Wheat Flour', calories: 364, proteins: 10.3, fats: 1.0, carbs: 76.3 },
+    { name: 'Corn', calories: 86, proteins: 3.2, fats: 1.2, carbs: 18.7 },   
+    { name: 'Barley', calories: 354, proteins: 12.5, fats: 2.3, carbs: 73.5 },
+    { name: 'Rye', calories: 338, proteins: 9.9, fats: 1.6, carbs: 73.5 },
+    { name: 'Sorghum', calories: 329, proteins: 9.0, fats: 3.3, carbs: 72.5 },
+    { name: 'Buckwheat', calories: 343, proteins: 13.3, fats: 3.4, carbs: 71.5 },
+    { name: 'Millet', calories: 378, proteins: 11.0, fats: 4.2, carbs: 73.0 },
+    { name: 'Navy Beans', calories: 140, proteins: 8.0, fats: 0.5, carbs: 24.0 },
+    { name: 'Pinto Beans', calories: 143, proteins: 9.0, fats: 0.8, carbs: 27.0 },
+    { name: 'Black Beans', calories: 132, proteins: 8.9, fats: 0.5, carbs: 23.7 },
+    { name: 'Feta Cheese', calories: 264, proteins: 14.0, fats: 21.0, carbs: 4.1 },
+    { name: 'Cottage Cheese', calories: 98, proteins: 11.1, fats: 4.3, carbs: 3.4 },
+    { name: 'Swiss Cheese', calories: 380, proteins: 28.0, fats: 29.0, carbs: 1.4 },
+    { name: 'Mozzarella', calories: 280, proteins: 28.0, fats: 17.0, carbs: 3.1 },
+    { name: 'Parmesan', calories: 431, proteins: 38.0, fats: 29.0, carbs: 4.0 },
+    { name: 'Cream Cheese', calories: 342, proteins: 6.2, fats: 34.0, carbs: 4.0 },
+    { name: 'Ricotta', calories: 174, proteins: 11.0, fats: 11.0, carbs: 7.0 },
+    { name: 'Sour Cream', calories: 206, proteins: 2.6, fats: 20.0, carbs: 3.6 },
+    { name: 'Vanilla Ice Cream', calories: 207, proteins: 3.5, fats: 11.0, carbs: 25.0 },
+    { name: 'Chocolate Ice Cream', calories: 207, proteins: 3.6, fats: 11.0, carbs: 26.0 },
+    { name: 'Apple Pie', calories: 237, proteins: 1.0, fats: 10.0, carbs: 36.0 },
+    { name: 'Brownie', calories: 352, proteins: 4.3, fats: 17.0, carbs: 53.0 },
+    { name: 'Cheesecake', calories: 321, proteins: 6.4, fats: 25.0, carbs: 23.0 },
+    { name: 'Chocolate Cake', calories: 357, proteins: 5.5, fats: 19.0, carbs: 47.0 },
+    { name: 'Pancakes', calories: 227, proteins: 5.9, fats: 9.0, carbs: 33.0 },
+    { name: 'Waffles', calories: 291, proteins: 6.1, fats: 13.0, carbs: 39.0 },
+    { name: 'Granola', calories: 471, proteins: 10.0, fats: 21.0, carbs: 68.0 },
+    { name: 'Trail Mix', calories: 574, proteins: 15.0, fats: 38.0, carbs: 45.0 },
+    { name: 'Potato Chips', calories: 536, proteins: 7.0, fats: 35.0, carbs: 52.0 },
+    { name: 'Nachos', calories: 486, proteins: 7.0, fats: 27.0, carbs: 57.0 },
+    { name: 'Popcorn', calories: 387, proteins: 12.0, fats: 4.5, carbs: 78.0 },
+    { name: 'Salsa', calories: 36, proteins: 1.3, fats: 0.2, carbs: 7.5 },
+    { name: 'Hummus', calories: 166, proteins: 7.9, fats: 9.6, carbs: 14.3 },
+    { name: 'Guacamole', calories: 160, proteins: 2.0, fats: 15.0, carbs: 9.0 },
+    { name: 'Mayonnaise', calories: 680, proteins: 0.3, fats: 75.0, carbs: 0.6 },
+    { name: 'Ketchup', calories: 100, proteins: 1.0, fats: 0.0, carbs: 25.0 },
+    { name: 'Soy Sauce', calories: 10, proteins: 1.0, fats: 0.0, carbs: 1.0 },
+    { name: 'Olive Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Butter', calories: 717, proteins: 0.9, fats: 81.0, carbs: 0.1 },
+    { name: 'Vegetable Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Coconut Oil', calories: 862, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Sunflower Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Canola Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Sesame Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Fish Oil', calories: 902, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Flaxseed Oil', calories: 884, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Ghee', calories: 900, proteins: 0.0, fats: 100.0, carbs: 0.0 },
+    { name: 'Honey', calories: 304, proteins: 0.3, fats: 0.0, carbs: 82.4 },
+    { name: 'Maple Syrup', calories: 260, proteins: 0.0, fats: 0.1, carbs: 67.0 },
+    { name: 'Agave Nectar', calories: 310, proteins: 0.0, fats: 0.0, carbs: 76.0 },
+    { name: 'Soy Milk', calories: 33, proteins: 3.3, fats: 1.6, carbs: 1.4 },
+    { name: 'Almond Milk', calories: 13, proteins: 0.5, fats: 1.1, carbs: 0.4 },
+    { name: 'Coconut Milk', calories: 230, proteins: 2.3, fats: 24.0, carbs: 6.0 },
+    { name: 'Rice Milk', calories: 50, proteins: 1.0, fats: 2.0, carbs: 10.0 },
+    { name: 'Pea Protein Powder', calories: 80, proteins: 15.0, fats: 1.0, carbs: 2.0 },
+    { name: 'Whey Protein Powder', calories: 120, proteins: 24.0, fats: 1.5, carbs: 2.0 },
+    { name: 'Casein Protein Powder', calories: 120, proteins: 24.0, fats: 1.5, carbs: 2.0 },
+    { name: 'Beef', calories: 250, proteins: 26.0, fats: 17.0, carbs: 0.0 },
+    { name: 'Pork', calories: 242, proteins: 27.0, fats: 14.0, carbs: 0.0 },
+    { name: 'Lamb', calories: 294, proteins: 25.0, fats: 21.0, carbs: 0.0 },
+    { name: 'Turkey', calories: 135, proteins: 30.0, fats: 1.0, carbs: 0.0 },
+    { name: 'Duck', calories: 337, proteins: 19.0, fats: 28.0, carbs: 0.0 },
+    { name: 'Rabbit', calories: 173, proteins: 33.0, fats: 3.5, carbs: 0.0 },
+    { name: 'Venison', calories: 158, proteins: 30.0, fats: 3.0, carbs: 0.0 },
+    { name: 'Bacon', calories: 42, proteins: 3.0, fats: 3.3, carbs: 0.1 },
+    { name: 'Salami', calories: 405, proteins: 20.0, fats: 36.0, carbs: 2.0 },
+    { name: 'Sausage', calories: 301, proteins: 12.0, fats: 25.0, carbs: 1.0 },
+    { name: 'Shrimp', calories: 85, proteins: 20.0, fats: 0.9, carbs: 0.2 },
+    { name: 'Crab', calories: 97, proteins: 21.0, fats: 1.0, carbs: 0.0 },
+    { name: 'Lobster', calories: 89, proteins: 19.0, fats: 1.0, carbs: 0.0 },
+    { name: 'Clams', calories: 148, proteins: 26.0, fats: 2.0, carbs: 5.0 },
+    { name: 'Scallops', calories: 111, proteins: 20.0, fats: 1.0, carbs: 4.0 },
+    { name: 'Octopus', calories: 164, proteins: 29.0, fats: 2.2, carbs: 0.0 },
+    { name: 'Squid', calories: 92, proteins: 15.0, fats: 1.4, carbs: 3.1 },
+    { name: 'Nori', calories: 35, proteins: 5.0, fats: 0.5, carbs: 6.0 },
+    { name: 'Soy Nuts', calories: 475, proteins: 40.0, fats: 25.0, carbs: 32.0 },
+    { name: 'Seaweed', calories: 45, proteins: 5.0, fats: 1.0, carbs: 9.0 },
+    { name: 'Toasted Sesame Seeds', calories: 573, proteins: 17.0, fats: 49.7, carbs: 25.7 },
+    { name: 'Pumpkin Seeds', calories: 559, proteins: 30.0, fats: 49.0, carbs: 10.0 },
+    { name: 'Sunflower Seeds', calories: 584, proteins: 20.0, fats: 51.0, carbs: 20.0 },
+    { name: 'Flaxseeds', calories: 534, proteins: 18.0, fats: 42.0, carbs: 29.0 },
+    { name: 'Chia Seeds', calories: 486, proteins: 16.5, fats: 30.7, carbs: 42.1 },
+    { name: 'Cinnamon', calories: 247, proteins: 4.0, fats: 1.2, carbs: 81.0 },
+    { name: 'Turmeric', calories: 354, proteins: 7.8, fats: 9.9, carbs: 64.0 },
+    { name: 'Ginger', calories: 80, proteins: 1.8, fats: 0.4, carbs: 18.0 },
+    { name: 'Garlic', calories: 149, proteins: 6.4, fats: 0.5, carbs: 33.1 },
+    { name: 'Onion', calories: 40, proteins: 1.1, fats: 0.1, carbs: 9.3 },
+    { name: 'Chili Pepper', calories: 40, proteins: 1.9, fats: 0.2, carbs: 9.0 },
+    { name: 'Mustard', calories: 66, proteins: 5.4, fats: 4.0, carbs: 5.6 },
+    { name: 'Black Pepper', calories: 255, proteins: 10.4, fats: 3.3, carbs: 64.0 },
+    { name: 'Paprika', calories: 282, proteins: 14.1, fats: 12.0, carbs: 54.0 },
+    { name: 'Curry Powder', calories: 325, proteins: 12.0, fats: 8.0, carbs: 56.0 },
+    { name: 'Italian Seasoning', calories: 265, proteins: 7.8, fats: 6.5, carbs: 51.2 },
+    { name: 'Herbes de Provence', calories: 262, proteins: 10.0, fats: 7.0, carbs: 50.0 },
+    { name: 'Dill', calories: 43, proteins: 3.5, fats: 1.1, carbs: 7.5 },
+    { name: 'Bay Leaf', calories: 313, proteins: 7.6, fats: 8.4, carbs: 74.0 },
+    { name: 'Thyme', calories: 276, proteins: 9.1, fats: 7.4, carbs: 64.0 },
+    { name: 'Rosemary', calories: 131, proteins: 3.3, fats: 6.0, carbs: 20.0 },
+    { name: 'Sage', calories: 315, proteins: 10.6, fats: 12.7, carbs: 60.7 },
+    { name: 'Tarragon', calories: 295, proteins: 22.3, fats: 7.4, carbs: 54.0 },
+    { name: 'Basil', calories: 23, proteins: 3.2, fats: 0.6, carbs: 2.7 },
+    { name: 'Mint', calories: 70, proteins: 3.8, fats: 0.9, carbs: 14.0 },
+    { name: 'Cilantro', calories: 23, proteins: 2.1, fats: 0.5, carbs: 3.7 },
+    { name: 'Parsley', calories: 36, proteins: 3.0, fats: 0.8, carbs: 6.3 },
+    { name: 'Chives', calories: 30, proteins: 3.3, fats: 0.4, carbs: 4.4 },
+    { name: 'Kale', calories: 35, proteins: 2.9, fats: 0.5, carbs: 4.4 },
+    { name: 'Collard Greens', calories: 32, proteins: 3.0, fats: 0.5, carbs: 6.0 },
+    { name: 'Turnip Greens', calories: 29, proteins: 3.0, fats: 0.3, carbs: 5.0 },
+    { name: 'Arugula', calories: 25, proteins: 2.6, fats: 0.7, carbs: 3.7 },
+    { name: 'Endive', calories: 17, proteins: 1.2, fats: 0.1, carbs: 3.3 },
+    { name: 'Radicchio', calories: 23, proteins: 1.4, fats: 0.2, carbs: 4.1 },
+    { name: 'Asparagus', calories: 20, proteins: 2.2, fats: 0.2, carbs: 3.7 },
+    { name: 'Artichoke', calories: 47, proteins: 3.5, fats: 0.2, carbs: 10.5 },
+    { name: 'Leek', calories: 61, proteins: 1.5, fats: 0.3, carbs: 14.2 },
+    { name: 'Shallot', calories: 72, proteins: 2.5, fats: 0.1, carbs: 16.8 },
+    { name: 'Jalapeño', calories: 29, proteins: 0.9, fats: 0.4, carbs: 6.5 },
+    { name: 'Tabasco Sauce', calories: 0, proteins: 0.1, fats: 0.0, carbs: 0.5 },
+    { name: 'Sriracha', calories: 20, proteins: 1.0, fats: 0.1, carbs: 4.0 },
+    { name: 'Chili Sauce', calories: 40, proteins: 0.4, fats: 0.1, carbs: 10.0 },
+    { name: 'Tomato Sauce', calories: 29, proteins: 1.5, fats: 0.3, carbs: 6.7 },
+    { name: 'BBQ Sauce', calories: 175, proteins: 1.0, fats: 0.5, carbs: 37},
+             ];
+             // Initialize totals
+             let totalCalories = 0;
+        let totalProteins = 0;
+        let totalFats = 0;
+        let totalCarbs = 0;
+
+function addManualRow() {
+    const foodName = document.getElementById('manualFoodName').value;
+    const calories = parseFloat(document.getElementById('manualCalories').value);
+    const proteins = parseFloat(document.getElementById('manualProteins').value);
+    const fats = parseFloat(document.getElementById('manualFats').value);
+    const carbs = parseFloat(document.getElementById('manualCarbs').value);
+    
+    if (foodName && !isNaN(calories) && !isNaN(proteins) && !isNaN(fats) && !isNaN(carbs)) {
+        // Create a new row and add it to the table
+        const addedItemsList = document.getElementById('addedItems');
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${foodName}</td>
+            <td>${calories}</td>
+            <td>${proteins}</td>
+            <td>${fats}</td>
+            <td>${carbs}</td>
+        `;
+        addedItemsList.appendChild(row);
+        
+        // Update totals
+        totalCalories += calories;
+        totalProteins += proteins;
+        totalFats += fats;
+        totalCarbs += carbs;
+
+        document.getElementById('totalCalories').textContent = totalCalories;
+        document.getElementById('totalProteins').textContent = totalProteins;
+        document.getElementById('totalFats').textContent = totalFats;
+        document.getElementById('totalCarbs').textContent = totalCarbs;
+
+        // Clear the input fields
+        document.getElementById('manualFoodName').value = '';
+        document.getElementById('manualCalories').value = '';
+        document.getElementById('manualProteins').value = '';
+        document.getElementById('manualFats').value = '';
+        document.getElementById('manualCarbs').value = '';
+    } else {
+        alert('Please fill in all fields with valid data.');
+    }
+}
+
+
+        function searchFood() {
+            const foodInput = document.getElementById('foodInput').value.toLowerCase();
+            const resultsDiv = document.getElementById('results');
+            const addedItemsList = document.getElementById('addedItems');
+            resultsDiv.innerHTML = '';
+            const foodItem = foodDatabase.find(food => food.name.toLowerCase() === foodInput);
+            if (foodItem) {
+                resultsDiv.innerHTML = `
+                    <h3>Nutrition Facts for ${foodItem.name}:</h3>
+                    <p>Calories: ${foodItem.calories} kcal</p>
+                    <p>Proteins: ${foodItem.proteins} g</p>
+                    <p>Fats: ${foodItem.fats} g</p>
+                    <p>Carbohydrates: ${foodItem.carbs} g</p>
+                `;
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${foodItem.name}</td>
+                    <td>${foodItem.calories}</td>
+                    <td>${foodItem.proteins}</td>
+                    <td>${foodItem.fats}</td>
+                    <td>${foodItem.carbs}</td>
+                `;
+                addedItemsList.appendChild(row);
+                totalCalories += foodItem.calories;
+                totalProteins += foodItem.proteins;
+                totalFats += foodItem.fats;
+                totalCarbs += foodItem.carbs;
+                document.getElementById('totalCalories').textContent = totalCalories;
+                document.getElementById('totalProteins').textContent = totalProteins;
+                document.getElementById('totalFats').textContent = totalFats;
+                document.getElementById('totalCarbs').textContent = totalCarbs;
+            } else {
+                resultsDiv.innerHTML = `<p>No information found for "${foodInput}". Please try another food item.</p>`;
+            }
+        }
+        const foodInput = document.getElementById('foodInput');
+        foodInput.addEventListener('input', () => {
+            const input = foodInput.value.toLowerCase();
+            const suggestions = foodDatabase.filter(food => food.name.toLowerCase().includes(input));
+            displaySuggestions(suggestions);
+        });
+        function displaySuggestions(suggestions) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            if (suggestions.length === 0) return;
+            const suggestionBox = document.createElement('div');
+            suggestionBox.classList.add('autocomplete-suggestions');
+            suggestions.forEach(suggestion => {
+                const suggestionItem = document.createElement('div');
+                suggestionItem.classList.add('autocomplete-suggestion');
+                suggestionItem.textContent = suggestion.name;
+                suggestionItem.onclick = () => {
+                    foodInput.value = suggestion.name;
+                    searchFood();
+                    suggestionBox.remove();
+                };
+                suggestionBox.appendChild(suggestionItem);
+            });
+            resultsDiv.appendChild(suggestionBox);
+
+function saveTotalsToDB() {
+    const totalCalories = document.getElementById('totalCalories').textContent;
+    const totalProteins = document.getElementById('totalProteins').textContent;
+    const totalFats = document.getElementById('totalFats').textContent;
+    const totalCarbs = document.getElementById('totalCarbs').textContent;
+    const username = document.getElementById("username").value;
+    const data = {
+        username: username, // Replace with the actual username
+        calories: isNaN(parseFloat(totalCalories)) ? 0 : parseFloat(totalCalories),
+        proteins: isNaN(parseFloat(totalProteins)) ? 0 : parseFloat(totalProteins),
+        fats: isNaN(parseFloat(totalFats)) ? 0 : parseFloat(totalFats),
+        carbs: isNaN(parseFloat(totalCarbs)) ? 0 : parseFloat(totalCarbs)
+    };
+
+    fetch('http://localhost:8012/diet/save_totals.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log(data.message || data.error);
+    })
+    .catch(error => {
+        console.error('There was a problem with the fetch operation:', error);
+    });
+}
+        
+        }</script>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Diary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+        .meal-section {
+            margin-bottom: 20px;
+        }
+        .meal-section h3 {
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin: 0;
+        }
+        .food-input {
+            display: flex;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        .food-input input[type="text"] {
+            padding: 8px;
+            width: 60%;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+        }
+        .food-input button {
+            padding: 8px 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .food-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        .food-list li {
+            padding: 8px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .nutrients-summary {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+        .nutrients-summary div {
+            text-align: center;
+        }
+        #complete-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Food Diary</h2>
+        
+        <!-- Summary Section -->
+        <div class="nutrients-summary">
+            <div>
+                <strong>Calories</strong><br>
+                <span id="total-calories">0</span> kcal
+            </div>
+            <div>
+                <strong>Carbs</strong><br>
+                <span id="total-carbs">0</span> g
+            </div>
+            <div>
+                <strong>Fat</strong><br>
+                <span id="total-fat">0</span> g
+            </div>
+            <div>
+                <strong>Protein</strong><br>
+                <span id="total-protein">0</span> g
+            </div>
+        </div>
+        
+        <!-- Meal Sections -->
+        <div id="breakfast-section" class="meal-section">
+            <h3>Breakfast</h3>
+            <div class="food-input">
+                <input type="text" id="breakfast-input" placeholder="Search or add food">
+                <button onclick="addFood('breakfast')">Add</button>
+            </div>
+            <ul id="breakfast-list" class="food-list"></ul>
+        </div>
+        
+        <div id="lunch-section" class="meal-section">
+            <h3>Lunch</h3>
+            <div class="food-input">
+                <input type="text" id="lunch-input" placeholder="Search or add food">
+                <button onclick="addFood('lunch')">Add</button>
+            </div>
+            <ul id="lunch-list" class="food-list"></ul>
+        </div>
+        
+        <div id="dinner-section" class="meal-section">
+            <h3>Dinner</h3>
+            <div class="food-input">
+                <input type="text" id="dinner-input" placeholder="Search or add food">
+                <button onclick="addFood('dinner')">Add</button>
+            </div>
+            <ul id="dinner-list" class="food-list"></ul>
+        </div>
+        
+        <div id="snacks-section" class="meal-section">
+            <h3>Snacks</h3>
+            <div class="food-input">
+                <input type="text" id="snacks-input" placeholder="Search or add food">
+                <button onclick="addFood('snacks')">Add</button>
+            </div>
+            <ul id="snacks-list" class="food-list"></ul>
+        </div>
+
+        <button id="complete-button">Complete This Entry</button>
+    </div>
+
+    <script>
+        // Mock food data, replace this with your database data.
+        const foodDatabase = {
+            "Apple": { calories: 52, carbs: 14, fat: 0.2, protein: 0.3 },
+            "Banana": { calories: 89, carbs: 23, fat: 0.3, protein: 1.1 },
+            "Chicken Breast": { calories: 165, carbs: 0, fat: 3.6, protein: 31 },
+            "Rice": { calories: 130, carbs: 28, fat: 0.3, protein: 2.7 }
+        };
+        
+        const totals = { calories: 0, carbs: 0, fat: 0, protein: 0 };
+
+        function addFood(meal) {
+            const input = document.getElementById(`${meal}-input`);
+            const list = document.getElementById(`${meal}-list`);
+            const foodItem = input.value.trim();
+
+            if (foodItem === "" || !foodDatabase[foodItem]) {
+                alert("Food item not found in database.");
+                return;
+            }
+            
+            const { calories, carbs, fat, protein } = foodDatabase[foodItem];
+            
+            const listItem = document.createElement("li");
+            listItem.innerHTML = `
+                <span>${foodItem}</span>
+                <span>${calories} kcal, ${carbs}g C, ${fat}g F, ${protein}g P</span>
+            `;
+            list.appendChild(listItem);
+            
+            updateTotals(calories, carbs, fat, protein);
+            input.value = ""; // Clear input field
+        }
+
+        function updateTotals(calories, carbs, fat, protein) {
+            totals.calories += calories;
+            totals.carbs += carbs;
+            totals.fat += fat;
+            totals.protein += protein;
+            
+            document.getElementById("total-calories").textContent = totals.calories;
+            document.getElementById("total-carbs").textContent = totals.carbs;
+            document.getElementById("total-fat").textContent = totals.fat;
+            document.getElementById("total-protein").textContent = totals.protein;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General body styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Container to limit the width of elements */
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo styles */
+.logo {
+    display: inline-block; /* Keeps the logo inline with other elements */
+    margin-right: 15px; /* Adds space between the logo and the title */
+}
+
+.logo-img {
+    max-width: 80px; /* Set a maximum width for the logo */
+    height: auto; /* Maintain the aspect ratio */
+    object-fit: contain; /* Make sure the image fits nicely */
+}
+
+/* Adjust the header styles to align the logo and title better */
+header {
+    background-color: #1d3557;
+    color: #fff;
+    padding: 20px 0;
+    display: flex; /* Use Flexbox for alignment */
+    align-items: center; /* Vertically center-align items */
+    justify-content: space-between; /* Add space between logo/title and navigation */
+    flex-wrap: wrap; /* Allow items to wrap if needed */
+}
+
+/* Container for the logo and title for better alignment */
+.header-content {
+    display: flex;
+    align-items: center; /* Vertically center-align the logo and title */
+}
+
+/* Header title styles for proper alignment */
+header h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    display: inline-block;
+    vertical-align: middle; /* Vertically align the text with the logo */
+}
+
+/* Navigation styles */
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 20px;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: #e0e1dd;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #f1faee;
+    border-bottom: 2px solid #f1faee;
+}
+
+/* Image/banner after navigation */
+.banner-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero section styles */
+.hero {
+    background-image: url('FITNESS.jpg'); /* Replace with your own image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    padding: 120px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Overlay for better text readability */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    padding: 12px 25px;
+    background-color: #e63946;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #ff5f5f;
+    transform: translateY(-5px);
+}
+
+/* Features section styles */
+.features {
+    padding: 60px 0;
+    background-color: #f7fafc;
+}
+
+.features h3 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+    color: #1d3557;
+}
+
+.feature-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    flex: 1;
+    min-width: 280px;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.feature h4 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: #457b9d;
+    font-weight: 600;
+}
+
+.feature p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Footer styles */
+footer {
+    background-color: #1d3557;
+    color: #e0e1dd;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 5px 0;
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Progress | Health & Fitness Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <!-- Link to Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: #fff;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .progress-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .progress-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .overview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .progress-card {
+            background-color: #f1faee;
+            color: #1d3557;
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+        .progress-card:hover {
+            transform: translateY(-5px);
+        }
+        .progress-card h3 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .progress-charts {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+        .chart-container {
+            background-color: #f1faee;
+            color: #1d3557;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        .chart-container h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        footer p {
+            color: #ddd;
+        }
+
+        #username {
+    width: 50%; /* Make the input field span the full width */
+    padding: 0.75rem; /* Add some padding inside the input */
+    font-size: 1rem; /* Set a readable font size */
+    border: 2px solid #ccc; /* Add a light gray border */
+    border-radius: 5px; /* Rounded corners for the input */
+    background-color: #f9f9f9; /* Light background color */
+    color: #333; /* Text color */
+    transition: border-color 0.3s ease; /* Smooth transition for border color */
+}
+
+#username:focus {
+    border-color: #457b9d; /* Change border color when focused */
+    outline: none; /* Remove the default outline */
+    background-color: #fff; /* Change background to white when focused */
+}
+
+#username::placeholder {
+    color: #aaa; /* Placeholder text color */
+    font-style: italic; /* Italicize the placeholder text */
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-header">
+            <h1>Your Progress Dashboard</h1>
+            <p>Stay motivated by tracking your achievements and progress over time!</p>
+            <form id="userForm" method="POST" action="">
+                <input type="text" id="username" name="username" placeholder="Enter username" required>
+                <button type="submit">Show Progress</button>
+            </form>
+        </div>
+
+        <!-- Overview Section -->
+        <section class="overview">
+            <div class="progress-card">
+                <h3>Workouts Completed</h3>
+                <p>You've completed <strong id="workoutsCompleted">--</strong> exercises in a day!</p>
+            </div>
+            <div class="progress-card">
+                <h3>Calories Intake</h3>
+                <p>Total Calories Burned: <strong id="caloriesIntake">-- kcal</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Protein Intake</h3>
+                <p><strong id="proteinIntake">-- gm</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Goal Weight</h3>
+                <p>Your goal weight: <strong id="goalWeight">-- kg</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Maintenance Calories & BMI</h3>
+                <p>Cal Intake: <strong id="maintenanceCalories">-- kcal</strong>, BMI: <strong id="bmi">--</strong></p>
+            </div>
+            <div class="progress-card">
+                <h3>Calories Burned</h3>
+                <p>Total Calories Burned: <strong id="caloriesBurned">-- kcal</strong></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Health & Fitness Tracker | Designed with passion for fitness</p>
+    </footer>
+
+    
+
+    <!-- JavaScript to render the chart -->
+    <script>
+        // Sample data for workouts completed per week
+        const ctx = document.getElementById('workoutChart').getContext('2d');
+        const workoutChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: [{
+                    label: 'Workouts Completed',
+                    data: [8, 12, 10, 14],
+                    backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                    borderColor: 'rgba(76, 175, 80, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: 'rgba(76, 175, 80, 1)',
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Workouts'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Weeks'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+
+</body>
+</html>

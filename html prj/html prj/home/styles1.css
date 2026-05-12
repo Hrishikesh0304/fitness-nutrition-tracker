@@ -1,0 +1,185 @@
+/* Global styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+header {
+    background-color: #1d3557;
+    padding: 1.5rem;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1s ease-in-out;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Content Section */
+.content {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin: 2rem 0;
+    transition: transform 0.3s ease;
+    animation: fadeInUp 0.6s ease;
+}
+
+.content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.content h2 {
+    color: #1d3557;
+    margin-bottom: 1rem;
+}
+
+.content p, .content li {
+    font-size: 1rem;
+    color: #333;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Link Styles */
+a {
+    color: #4CAF50;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: #4CAF50;
+    left: 0;
+    bottom: -3px;
+    transition: width 0.3s ease;
+}
+
+a:hover {
+    color: #1d3557;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+.content ul li a {
+    font-weight: 500;
+    padding: 0.3rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.content ul li a:hover {
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* Buttons */
+button, .cta-button, .contact-button {
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+button:hover, .cta-button:hover {
+    background-color: #388E3C;
+}
+
+.contact-button {
+    background-color: #1d3557;
+}
+
+.contact-button:hover {
+    background-color: #1d3557;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+.footer-links a, footer p {
+    color: #ddd;
+}
+
+.footer-links a:hover {
+    color: #1d3557;
+}
+
+/* Input and Textarea Styles */
+input, textarea {
+    border: 1px solid #ddd;
+    padding: 0.75rem;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    border-color: #1d3557;
+    outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    .content h2 {
+        font-size: 1.5rem;
+    }
+    .container {
+        width: 95%;
+    }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test User Registration</title>
+    <script>
+        
+        function submitForm() {
+            const data = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                goal: document.getElementById('goal').value,
+                results: document.getElementById('results').value,
+                activity: document.getElementById('activity').value,
+                gender: document.querySelector('input[name="gender"]:checked').value,
+                dob: document.getElementById('dob').value,
+                height: document.getElementById('height').value,
+                weight: document.getElementById('weight').value,
+                goalWeight: document.getElementById('goalWeight').value,
+                dailyCalories: document.getElementById('dailyCalories').value,
+                bmi: document.getElementById('bmi').value
+            };
+    
+            // Use the fetch API to send a POST request with JSON data
+            fetch('http://localhost:8012/home/login.php', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)  // Ensure the data is serialized into JSON format
+})
+.then(response => response.text())
+.then(data => {
+    console.log(data);  // Log the server response
+    alert(data);  // Show the response as an alert
+})
+.catch(error => {
+    console.error('Error:', error);
+    alert('Error: ' + error);
+});
+
+        }
+    </script>
+    
+</head>
+<body>
+
+    <h2>Test User Registration</h2>
+
+    <form id="userForm" onsubmit="event.preventDefault(); submitForm();">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required><br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required><br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" required><br><br>
+
+        <label for="goal">Goal:</label>
+        <input type="text" id="goal"><br><br>
+
+        <label for="results">Results:</label>
+        <input type="text" id="results"><br><br>
+
+        <label for="activity">Activity:</label>
+        <input type="text" id="activity"><br><br>
+
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="male"> Male
+        <input type="radio" id="female" name="gender" value="female"> Female<br><br>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob"><br><br>
+
+        <label for="height">Height:</label>
+        <input type="number" step="0.01" id="height"><br><br>
+
+        <label for="weight">Weight:</label>
+        <input type="number" step="0.01" id="weight"><br><br>
+
+        <label for="goalWeight">Goal Weight:</label>
+        <input type="number" step="0.01" id="goalWeight"><br><br>
+
+        <label for="dailyCalories">Daily Calories:</label>
+        <input type="number" step="0.01" id="dailyCalories"><br><br>
+
+        <label for="bmi">BMI:</label>
+        <input type="number" step="0.01" id="bmi"><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

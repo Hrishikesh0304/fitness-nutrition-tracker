@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/hrish/Desktop/gym%20pics/exercise.htm -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Guide</title>
+  <style>
+    /* Global Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+    margin: 0; /* Remove default margin */
+    position: relative; /* Position relative to the body */
+    height: 100vh; /* Full height for viewport */
+}
+
+    
+
+
+    /* Header */
+    .header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #3a3f47;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #343a40;
+      color: #fff;
+      padding: 80px 20px 20px; /* Adjusted for header */
+      height: 100vh;
+      position: fixed;
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 10px;
+      padding: 8px;
+      cursor: pointer;
+      background-color: #495057;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar li:hover {
+      background-color: #ff5722;
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 100px 20px 20px; /* Adjusted for header */
+      width: calc(100% - 250px);
+    }
+
+    .exercises-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center; /* Centers the items horizontally */
+  max-width: 660px; /* Controls the number of items per row */
+}
+
+.exercise-card {
+  width: 200px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.exercise-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.exercise-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+
+    /* Exercise Details */
+    .exercise-details {
+      margin-top: 20px;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+
+    .exercise-details img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      .main-content {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+
+    button {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #ff5722;
+        }
+
+        .table-container {
+    position: absolute; /* Absolute positioning */
+    top: 60px; /* Distance from the top */
+    right: 20px; /* Distance from the right */
+    /* Optional: Add padding or additional styles if needed */
+}
+#addedItemsTable {
+    width: 100%; /* Use full width for better responsiveness */
+    max-width: 800px; /* Maximum width for the table */
+    border-collapse: collapse; /* Collapse borders */
+    border-radius: 8px; /* Add rounded corners */
+    overflow: hidden; /* Ensure rounded corners are respected */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add shadow */
+}
+
+#addedItemsTable th, #addedItemsTable td {
+    padding: 15px 20px; /* Add padding for table cells */
+    text-align: left; /* Align text to the left */
+    border: 1px solid #ddd; /* Add border to cells */
+    transition: background-color 0.3s; /* Smooth background color transition */
+}
+
+#addedItemsTable th {
+    background-color: #007bff; /* Header background color */
+    color: white; /* Header text color */
+    font-size: 1.1em; /* Slightly larger font size */
+}
+
+#addedItemsTable tbody tr:nth-child(even) {
+    background-color: #f9f9f9; /* Zebra striping for even rows */
+}
+
+#addedItemsTable tbody tr:hover {
+    background-color: #f1f1f1; /* Highlight row on hover */
+}
+
+#addedItemsTable tfoot {
+    font-weight: bold; /* Make footer text bold */
+    background-color: #e9ecef; /* Footer background color */
+}
+
+#addedItemsTable tfoot td {
+    padding: 12px 30px; /* Add padding for footer cells */
+}
+
+#addedItemsTable td {
+    vertical-align: middle; /* Center align vertically */
+}
+
+#setsInput {
+  width: 200px;
+  padding: 8px;
+  font-size: 16px;
+  color: #333;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#setsInput:focus {
+  border-color: #4CAF50; /* Change to your preferred focus color */
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); /* Subtle shadow for focus */
+}
+
+#setsInput::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+#repsInput {
+  width: 200px;
+  padding: 8px;
+  font-size: 16px;
+  color: #333;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#repsInput:focus {
+  border-color: #4CAF50; /* Change to your preferred focus color */
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); /* Subtle shadow for focus */
+}
+
+#repsInput::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+#username {
+  width: 200px;
+  padding: 8px;
+  font-size: 16px;
+  color: #333;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+#username:focus {
+  border-color: #4CAF50; /* Change to your preferred focus color */
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); /* Subtle shadow for focus */
+}
+
+#username::placeholder {
+  color: #aaa;
+  font-style: italic;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    Exercise Guide
+  </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Body Parts</h2>
+      <ul>
+        <li onclick="showExercises('biceps')">Biceps</li>
+        <li onclick="showExercises('triceps')">Triceps</li>
+        <li onclick="showExercises('shoulders')">Shoulders</li>
+        <li onclick="showExercises('legs')">Legs</li>
+        <li onclick="showExercises('back')">Back</li>
+        <li onclick="showExercises('chest')">Chest</li>
+        <li onclick="showExercises('abs')">Abs</li>
+        <li onclick="showExercises('cardio')">Cardio</li>
+      </ul>
+    </div>
+
+  <!-- Main Content -->
+
+  <div class="table-container" id="foodList">
+    <table id="addedItemsTable" border="1">
+        <thead>
+            <tr>
+                <th>Exercise Number</th>
+                <th>Exercise Name</th>
+                <th>Sets</th>
+                <th>Reps</th>
+            </tr>
+        </thead>
+        <tbody id="addedItems"></tbody>
+      
+        <tfoot>
+          <tr>
+            <td colspan="4" style="text-align: center;">
+              <input type="text" id="username" placeholder="Enter username" required>
+            </td>
+        </tr>
+
+            <tr>
+                <td colspan="4" style="text-align: center;">
+                    <button onclick="saveTotalsToDB()">Save </button>
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+  <div class="main-content">
+    <div class="exercises-list" id="exercisesList"><div class="exercise-card">
+          <img src="B.1.jpg" alt="Bicep Curl">
+          <h4>Bicep Curl</h4>
+        </div><div class="exercise-card">
+          <img src="B.2.jpg" alt="Hammer Curl">
+          <h4>Hammer Curl</h4>
+        </div>
+        <div class="exercise-card">
+          <img src="B.3.jpg" alt="Preacher Curl">
+          <h4>Preacher Curl</h4>
+        </div>
+        <div class="exercise-card">
+          <img src="B.4.jpg" alt="Concentration Curl">
+          <h4>Concentration Curl</h4>
+        </div>
+        <div class="exercise-card">
+          <img src="B.5.jpg" alt="Cable Curl">
+          <h4>Cable Curl</h4>
+        </div>
+        <div class="exercise-card">
+          <img src="B.6.jpg" alt="Incline Dumbbell Curl">
+          <h4>Incline Dumbbell Curl</h4>
+        </div>
+           
+      </div>
+
+        <div class="exercise-details" id="exerciseDetails" style="display: none;">
+          <img id="exerciseImage" src="file:///C:/Users/hrish/Desktop/gym%20pics/exercise.htm" alt="Exercise Image">
+          <h3 id="exerciseTitle"></h3>
+          <p id="exerciseDescription"></p>
+          <input type="number" id="setsInput" placeholder="Enter sets" min="1" required> <!-- Input for Sets -->
+          <input type="number" id="repsInput" placeholder="Enter reps" min="1" required>
+          <button id="addExerciseButton" onclick="addExerciseToTable()">Add Exercise</button>
+          
+
+      </div>
+      
+  <script>
+    // Exercise Data
+    const exercisesData = {
+       biceps: [
+        { name: "Bicep Curl", image: "B.1.jpg", description: "An exercise to build bicep strength." },
+        { name: "Hammer Curl", image: "B.2.jpg", description: "Works the bicep and forearm." },
+        { name: "Preacher Curl", image: "B.3.jpg", description: "Targets the lower part of the bicep." },
+        { name: "Concentration Curl", image: "B.4.jpg", description: "Isolates the bicep muscle." },
+        { name: "Cable Curl", image: "B.5.jpg", description: "Uses cables for resistance training." },
+        { name: "Incline Dumbbell Curl", image: "B.6.jpg", description: "Stretches the bicep muscle during the curl." }
+      ],
+      triceps: [
+        { name: "Tricep Pushdown", image: "T.1.jpg", description: "Strengthens the triceps." },
+        { name: "Overhead Tricep Extension", image: "T.2.jpg", description: "Targets the entire tricep." },
+        { name: "Dips", image: "T.3.jpg", description: "Bodyweight exercise for triceps." },
+        { name: "Skull Crushers", image: "T.4.jpg", description: "Isolates the triceps." },
+        { name: "Close-Grip Bench Press", image: "T.5.jpg", description: "Targets the triceps effectively." },
+        { name: "Tricep Kickbacks", image: "T.6.jpg", description: "Isolates the triceps for growth." }
+      ],
+      shoulders: [
+        { name: "Shoulder Press", image: "S.1.jpg", description: "Strengthens shoulder muscles." },
+        { name: "Lateral Raise", image: "S.2.jpg", description: "Works the side deltoids." },
+        { name: "Front Raise", image: "S.3.jpg", description: "Targets the front deltoids." },
+        { name: "Arnold Press", image: "S.4.jpg", description: "A variation of the shoulder press." },
+        { name: "Upright Row", image: "S.5.jpg", description: "Targets the traps and deltoids." },
+        { name: "Face Pull", image: "S.6.jpg", description: "Great for rear deltoid development." }
+      ],
+      legs: [
+        { name: "Squats", image: "L.1.jpg", description: "A foundational leg exercise." },
+        { name: "Lunges", image: "L.2.jpg", description: "Strengthens quadriceps and glutes." },
+        { name: "Leg Press", image: "L.3.jpg", description: "An exercise for leg muscle growth." },
+        { name: "RDL", image: "L.4.jpg", description: "Works the hamstrings and lower back." },
+        { name: "Calf Raises", image: "L.5.jpg", description: "Strengthens the calf muscles." },
+        { name: "Leg Curls", image: "L.6.jpg", description: "Isolates the hamstrings." }
+      ],
+      back: [
+        { name: "Pull-Ups", image: "BA.1.jpg", description: "Strengthens the back and biceps." },
+        { name: "Bent-Over Rows", image: "BA.2.jpg", description: "Targets the upper back." },
+        { name: "Deadlifts", image: "BA.3.jpg", description: "Great for lower back strength." },
+        { name: "Lat Pulldowns", image: "BA.4.jpg", description: "Isolates the lats." },
+        { name: "Seated Cable Row", image: "BA.5.jpg", description: "Works the entire back." },
+        { name: "T-Bar Row", image: "BA.6.jpg", description: "Targets the middle back." }
+      ],
+      chest: [
+        { name: "Bench Press", image: "C.1.jpg", description: "Primary chest exercise." },
+        { name: "Chest Fly", image: "C.2.jpg", description: "Isolates the chest muscles." },
+        { name: "Push-Ups", image: "C.3.jpg", description: "Bodyweight exercise for chest." },
+        { name: "Incline Bench Press", image: "C.4.jpg", description: "Targets upper chest." },
+        { name: "Decline Bench Press", image: "C.5.jpg", description: "Targets lower chest." },
+        { name: "Cable Crossover", image: "C.6.jpg", description: "Sculpts the chest muscles." }
+      ],
+      abs: [
+        { name: "Crunches", image: "A.1.jpg", description: "Works the abs and core." },
+        { name: "Leg Raises", image: "A.2.jpg", description: "Strengthens lower abs." },
+        { name: "Russian Twists", image: "A.3.jpg", description: "Targets the obliques." },
+        { name: "Plank", image: "A.4.jpg", description: "Core stability exercise." },
+        { name: "Bicycle Crunches", image: "A.5.jpg", description: "Works abs and obliques." },
+        { name: "Mountain Climbers", image: "A.6.jpg", description: "Great for cardio and core." }
+      ],
+      cardio: [
+        { name: "Running", image: "CAR.1.jpg", description: "Increases heart rate and endurance." },
+        { name: "Jump Rope", image: "CAR.2.jpg", description: "Improves coordination and cardio." },
+        { name: "Cycling", image: "CAR.3.jpg", description: "Low-impact cardiovascular exercise." },
+        { name: "burpees", image: "CAR.4.jpg", description: "Full-body cardio workout." },
+        { name: "high knees", image: "CAR.5.jpg", description: "Works upper and lower body." },
+        { name: "jumping jacks", image: "CAR.6.jpg", description: "High-intensity interval training." }
+      ]
+    };
+
+
+    let exerciseCount = 0; // Initialize the exercise count
+
+    function addExerciseToTable() {
+        const exerciseTitle = document.getElementById("exerciseTitle").innerText; // Get exercise name
+        const setsInput = document.getElementById("setsInput"); // Get input for sets
+        const repsInput = document.getElementById("repsInput"); // Get input for reps
+        const sets = setsInput.value;
+        const reps = repsInput.value;
+
+        // Validate input
+        if (!sets) {
+            alert("Please enter a valid number of sets.");
+            return;
+        }
+         // Validate input
+         if (!reps) {
+            alert("Please enter a valid number of reps.");
+            return;
+        }
+
+
+        exerciseCount++; // Increment exercise count
+
+        // Create a new row in the table
+        const tableBody = document.getElementById("addedItems");
+        const newRow = document.createElement("tr");
+
+        newRow.innerHTML = `
+            <td>${exerciseCount}</td>
+            <td>${exerciseTitle}</td>
+            <td>${sets}</td>
+            <td>${reps}</td>
+        `;
+
+        tableBody.appendChild(newRow);
+
+        // Clear the input fields
+        setsInput.value = "";
+    }
+
+    // Function to Show Exercises
+    function showExercises(bodyPart) {
+      const exercisesList = document.getElementById("exercisesList");
+      const exerciseDetails = document.getElementById("exerciseDetails");
+
+      exercisesList.innerHTML = ""; // Clear current exercises
+      exerciseDetails.style.display = "none"; // Hide details
+
+      exercisesData[bodyPart].forEach(exercise => {
+        const exerciseCard = document.createElement("div");
+        exerciseCard.className = "exercise-card";
+        exerciseCard.innerHTML = `
+          <img src="${exercise.image}" alt="${exercise.name}">
+          <h4>${exercise.name}</h4>
+        `;
+        exerciseCard.onclick = () => showExerciseDetails(exercise);
+        exercisesList.appendChild(exerciseCard);
+      });
+    }
+
+    // Function to Show Exercise Details
+    function showExerciseDetails(exercise) {
+      const exerciseDetails = document.getElementById("exerciseDetails");
+      const exerciseImage = document.getElementById("exerciseImage");
+      const exerciseTitle = document.getElementById("exerciseTitle");
+      const exerciseDescription = document.getElementById("exerciseDescription");
+
+      exerciseImage.src = exercise.image;
+      exerciseTitle.innerText = exercise.name;
+      exerciseDescription.innerText = exercise.description;
+
+      exerciseDetails.style.display = "block"; // Show details
+    }
+
+
+    function saveTotalsToDB() {
+    // Get the username from a form field or session (this example assumes an input field)
+    const username = document.getElementById("username").value;  // assuming the username input field has id="username"
+
+    // Get all rows from the table body
+    const table = document.getElementById("addedItemsTable");
+    const rows = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+    // Prepare an array to hold all row data
+    const exercises = [];
+
+    // Loop through each row and collect data
+    for (let i = 0; i < rows.length; i++) {
+        const cols = rows[i].getElementsByTagName("td");
+        if (cols.length === 4) { // Ensure there are exactly 4 columns
+            const exercise = {
+                number: cols[0].innerText,
+                name: cols[1].innerText,
+                sets: cols[2].innerText,
+                reps: cols[3].innerText,
+            };
+            exercises.push(exercise);
+        }
+    }
+
+    // Prepare the data to send to the server
+    const dataToSend = {
+        username: username,  // Include the username in the JSON object
+        exercises: exercises
+    };
+
+    // Send data to the server using AJAX
+    fetch('http://localhost:8012/workout/save_exercise.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(dataToSend)  // Send the entire data object as JSON
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Data saved successfully!");
+        } else {
+            alert("Failed to save data: " + data.error);
+        }
+    })
+    .catch(error => console.error("Error:", error));
+}
+
+
+
+  </script>
+
+
+</body></html>

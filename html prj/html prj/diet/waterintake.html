@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Intake Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #0077be;
+        }
+        .tracker {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        input[type="number"] {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background-color: #0077be;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #005f8d;
+        }
+        #total {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Water Intake Tracker</h1>
+    <div class="tracker">
+        <label for="waterInput">Enter amount in ml:</label>
+        <input type="number" id="waterInput" placeholder="e.g. 250">
+        <button onclick="addWater()">Add Water</button>
+        <div id="total">Total Intake: 0 ml</div>
+    </div>
+
+    <script>
+        let totalWater = 0;
+
+        function addWater() {
+            const waterInput = document.getElementById('waterInput');
+            const waterAmount = parseInt(waterInput.value);
+            if (!isNaN(waterAmount) && waterAmount > 0) {
+                totalWater += waterAmount;
+                document.getElementById('total').innerText = `Total Intake: ${totalWater} ml`;
+                waterInput.value = ''; // Clear input field
+            } else {
+                alert('Please enter a valid amount of water in ml.');
+            }
+        }
+    </script>
+
+</body>
+</html>
